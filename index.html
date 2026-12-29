@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0E0E0E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Dani's Burger — Cardápio Digital</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Oswald -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgMain: '#0E0E0E',
+            bgCard: '#1A1A1A',
+            bgCardHover: '#222222',
+            borderSubtle: '#2A2A2A',
+            brandYellow: '#F5C518',
+            brandYellowHover: '#E0B212',
+            brandAmber: '#F59E0B',
+            textPrimary: '#FFFFFF',
+            textSecondary: '#B3B3B3',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Oswald', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #0E0E0E;
+      color: #FFFFFF;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes slideLeft {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    .animate-fadeIn { animation: fadeIn 0.2s ease-out forwards; }
+    .animate-slideUp { animation: slideUp 0.25s ease-out forwards; }
+    .animate-slideLeft { animation: slideLeft 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* Tema Claro Suave (Cinza Grafite Claro) */
+    html.theme-light,
+    html.theme-light body {
+      background-color: #E5E7EB !important;
+      color: #111827 !important;
+    }
+    html.theme-light .bg-bgMain,
+    html.theme-light .bg-bgMain\/95,
+    html.theme-light header {
+      background-color: #E5E7EB !important;
+      background-image: none !important;
+    }
+    html.theme-light .bg-bgCard,
+    html.theme-light .bg-\[\#141414\],
+    html.theme-light .bg-\[\#121212\],
+    html.theme-light .bg-\[\#1A1A1A\],
+    html.theme-light .bg-\[\#161616\],
+    html.theme-light .bg-\[\#101010\],
+    html.theme-light .bg-\[\#1F1F1F\],
+    html.theme-light .bg-\[\#0E0E0E\],
+    html.theme-light .bg-\[\#262626\] {
+      background-color: #F3F4F6 !important;
+    }
+    html.theme-light .hover\:bg-bgCardHover:hover {
+      background-color: #D1D5DB !important;
+    }
+    html.theme-light .border-borderSubtle,
+    html.theme-light .border-borderSubtle\/40,
+    html.theme-light .border-borderSubtle\/60,
+    html.theme-light .border-borderSubtle\/70 {
+      border-color: #9CA3AF !important;
+    }
+    html.theme-light input,
+    html.theme-light textarea,
+    html.theme-light select {
+      border-color: #9CA3AF !important;
+    }
+    html.theme-light input:focus,
+    html.theme-light textarea:focus,
+    html.theme-light select:focus {
+      border-color: #D4A106 !important;
+      box-shadow: 0 0 0 2px rgba(212, 161, 6, 0.35) !important;
+      outline: none !important;
+    }
+    html:not(.theme-light) input:focus,
+    html:not(.theme-light) textarea:focus,
+    html:not(.theme-light) select:focus,
+    html:not(.theme-light) button:focus-visible {
+      outline: 2px solid #F5C518 !important;
+      outline-offset: 1px !important;
+    }
+    html.theme-light button:focus-visible,
+    html.theme-light a:focus-visible {
+      outline: 2px solid #D4A106 !important;
+      outline-offset: 2px !important;
+    }
+    .hover\:scale-\[1\.02\]:hover {
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease !important;
+    }
+    button:active, a:active {
+      transform: scale(0.98);
+      transition: transform 0.08s ease;
+    }
+    html.theme-light .text-white,
+    html.theme-light .text-white\/90,
+    html.theme-light .text-gray-200 {
+      color: #111827 !important;
+    }
+    html.theme-light .text-textSecondary,
+    html.theme-light .text-textSecondary\/80,
+    html.theme-light .text-textSecondary\/70,
+    html.theme-light .text-textSecondary\/60,
+    html.theme-light footer p,
+    html.theme-light footer span,
+    html.theme-light footer a,
+    html.theme-light footer div,
+    html.theme-light [class*="text-"],
+    body.theme-light .text-textSecondary {
+      color: #1F2937 !important;
+      opacity: 1 !important;
+      font-weight: 500 !important;
+    }
+    html.theme-light .text-white,
+    html.theme-light .text-white\/90,
+    html.theme-light .text-gray-200,
+    html.theme-light h1,
+    html.theme-light h2,
+    html.theme-light h3,
+    html.theme-light h4,
+    html.theme-light h5,
+    html.theme-light h6 {
+      color: #111827 !important;
+      opacity: 1 !important;
+    }
+    html.theme-light input::placeholder,
+    html.theme-light textarea::placeholder {
+      color: #18181B !important;
+      opacity: 1 !important;
+    }
+    html.theme-light #statusBadge,
+    body.theme-light #statusBadge,
+    html.theme-light .header-info-pill,
+    body.theme-light .header-info-pill {
+      background-color: #F5C518 !important;
+      color: #0E0E0E !important;
+      font-weight: 800 !important;
+      border: 1px solid rgba(17, 24, 39, 0.25) !important;
+      box-shadow: 0 4px 14px rgba(245, 197, 24, 0.35) !important;
+    }
+    html.theme-light .header-info-pill svg,
+    body.theme-light .header-info-pill svg {
+      color: #0E0E0E !important;
+    }
+    html.theme-light #cartDrawer > div {
+      background-color: #C7CDD4 !important;
+      border-color: #9CA3AF !important;
+    }
+    #cartDrawer > div > div:first-child,
+    html.theme-light #cartDrawer > div > div:first-child {
+      background-color: #F5C518 !important;
+      border-color: rgba(14, 14, 14, 0.2) !important;
+      box-shadow: 0 4px 14px rgba(245, 197, 24, 0.30) !important;
+    }
+    #cartDrawer > div > div:first-child h2,
+    #cartDrawer > div > div:first-child p,
+    html.theme-light #cartDrawer > div > div:first-child h2,
+    html.theme-light #cartDrawer > div > div:first-child p {
+      color: #0E0E0E !important;
+    }
+    #closeCartBtn,
+    html.theme-light #closeCartBtn {
+      background-color: rgba(14, 14, 14, 0.15) !important;
+      color: #0E0E0E !important;
+      border-color: rgba(14, 14, 14, 0.25) !important;
+    }
+    html.theme-light #headerCartCount {
+      background-color: #0E0E0E !important;
+      color: #F5C518 !important;
+    }
+    html.theme-light #cartDrawer > div > div:last-child {
+      background-color: #B8C0C8 !important;
+      border-color: #9CA3AF !important;
+    }
+    html.theme-light #cartDrawer .bg-bgCard,
+    html.theme-light #cartDrawer .bg-\[\#161616\],
+    html.theme-light #cartDrawer .bg-\[\#101010\],
+    html.theme-light #cartDrawer .bg-\[\#0E0E0E\] {
+      background-color: #E5E7EB !important;
+      border-color: #9CA3AF !important;
+    }
+    html.theme-light #cartDrawer h2,
+    html.theme-light #cartDrawer h3,
+    html.theme-light #cartDrawer p,
+    html.theme-light #cartDrawer span,
+    html.theme-light #cartDrawer label {
+      color: #111827 !important;
+    }
+    html.theme-light #cartDrawer .text-textSecondary,
+    html.theme-light #cartDrawer .text-brandAmber,
+    html.theme-light #cartDrawer .text-red-400 {
+      color: #1F2937 !important;
+    }
+    html.theme-light #cartDrawer .text-brandYellow {
+      color: #92400E !important;
+      font-weight: 800 !important;
+    }
+    html.theme-light #cartDrawer .bg-brandYellow,
+    html.theme-light #cartDrawer #checkoutTotal {
+      background-color: #F5C518 !important;
+      color: #0E0E0E !important;
+      font-weight: 800 !important;
+      box-shadow: 0 4px 14px rgba(245, 197, 24, 0.35) !important;
+    }
+    html.theme-light #cartDrawer #finishOrderBtn,
+    html.theme-light #cartDrawer #finishOrderBtn span {
+      background-color: #F5C518 !important;
+      color: #0E0E0E !important;
+    }
+    #couponInput,
+    html.theme-light #couponInput,
+    #applyCouponBtn,
+    html.theme-light #applyCouponBtn {
+      border-color: rgba(245, 197, 24, 0.75) !important;
+      box-shadow: 0 0 0 1px rgba(245, 197, 24, 0.45), 0 0 14px rgba(245, 197, 24, 0.25) !important;
+    }
+    #applyCouponBtn,
+    html.theme-light #applyCouponBtn {
+      background-color: #F5C518 !important;
+      color: #0E0E0E !important;
+    }
+    body.theme-light .header-logo-ring,
+    html.theme-light .header-logo-ring {
+      box-shadow: 0 0 0 2px rgba(245, 197, 24, 0.45), 0 8px 24px rgba(245, 197, 24, 0.42), 0 2px 8px rgba(14, 14, 14, 0.16) !important;
+    }
+    #instagramFooterBtn {
+      background-color: #F5C518;
+      color: #0E0E0E;
+      font-weight: 800;
+      border: 1px solid rgba(250, 204, 21, 0.85);
+      box-shadow: 0 0 0 1px rgba(245, 197, 24, 0.45), 0 0 18px rgba(245, 197, 24, 0.35);
+    }
+    body.theme-light #instagramFooterBtn,
+    html.theme-light #instagramFooterBtn {
+      background-color: #0E0E0E !important;
+      color: #FDE047 !important;
+      font-weight: 800 !important;
+      border: 1px solid rgba(245, 197, 24, 0.9) !important;
+      box-shadow: 0 0 0 2px rgba(245, 197, 24, 0.45), 0 6px 20px rgba(245, 197, 24, 0.38) !important;
+    }
+    #staffPinBtn {
+      background-color: #1A1A1A;
+      color: #F5C518;
+      border: 1px solid #F5C518;
+      font-weight: 700;
+    }
+    #staffPinBtn:hover,
+    #staffPinBtn:focus-visible {
+      background-color: #F5C518;
+      color: #0E0E0E;
+    }
+    body.theme-light #staffPinBtn,
+    html.theme-light #staffPinBtn {
+      background-color: #F3F4F6 !important;
+      color: #111827 !important;
+      border: 1px solid #D4A106 !important;
+    }
+    body.theme-light #staffPinBtn:hover,
+    body.theme-light #staffPinBtn:focus-visible,
+    html.theme-light #staffPinBtn:hover,
+    html.theme-light #staffPinBtn:focus-visible {
+      background-color: #F5C518 !important;
+      color: #0E0E0E !important;
+      border-color: #F5C518 !important;
+    }
+    @media (max-width: 640px) {
+      header {
+        padding-top: 0.75rem !important;
+        padding-bottom: 0.75rem !important;
+      }
+      header .header-top-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+      header .header-logo-ring {
+        width: 3.5rem !important;
+        height: 3.5rem !important;
+      }
+      header .header-search-wrap {
+        margin-top: 0.65rem !important;
+      }
+      #menuContainer {
+        padding-top: 0.75rem !important;
+        padding-bottom: 0.75rem !important;
+      }
+      #menuContainer > section + section {
+        margin-top: 1.25rem !important;
+      }
+      #menuContainer > section > div:first-child {
+        padding: 0.45rem 0.75rem !important;
+        margin-bottom: 0.65rem !important;
+      }
+      #menuContainer > section > div.grid {
+        gap: 0.55rem !important;
+      }
+      .menu-card {
+        padding: 0.75rem !important;
+        gap: 0.75rem !important;
+      }
+      .menu-card > div:last-child > span:first-child {
+        padding: 0.2rem 0.5rem !important;
+        font-size: 0.8125rem !important;
+      }
+    }
+    html.theme-light .bg-brandYellow {
+      color: #0E0E0E !important;
+      box-shadow: 0 4px 14px rgba(245, 197, 24, 0.35) !important;
+    }
+    html.theme-light .bg-brandYellow .text-white,
+    html.theme-light .bg-brandYellow span {
+      color: #0E0E0E !important;
+    }
+    html.theme-light .bg-brandYellow .bg-\[\#0E0E0E\] {
+      background-color: #0E0E0E !important;
+      color: #F5C518 !important;
+    }
+    html.theme-light .bg-brandYellow .bg-\[\#0E0E0E\] span {
+      color: #F5C518 !important;
+    }
+    html.theme-light input,
+    html.theme-light textarea {
+      background-color: #F3F4F6 !important;
+      color: #111827 !important;
+      border-color: #D1D5DB !important;
+    }
+    html.theme-light input::placeholder,
+    html.theme-light textarea::placeholder {
+      color: #6B7280 !important;
+    }
+
+    .header-logo-ring > div {
+      background: #ffffff !important;
+      border-radius: 999px !important;
+      overflow: hidden !important;
+    }
+    .header-logo-ring img {
+      object-fit: contain !important;
+      object-position: center !important;
+      width: 100% !important;
+      height: 100% !important;
+      padding: 0.1rem !important;
+    }
+    #section-bebidas img {
+      object-fit: contain !important;
+      object-position: center !important;
+    }
+    #section-especiais img,
+    #section-hamburgueres img,
+    #section-hotdogs img {
+      object-fit: cover !important;
+      object-position: center !important;
+    }
+  </style>
+</head>
+<body class="bg-bgMain text-textPrimary font-sans antialiased min-h-screen pb-28 lg:pb-10">
+
+  <div class="w-full max-w-6xl mx-auto min-h-screen bg-bgMain relative shadow-2xl border-x border-borderSubtle/40">
+
+    <header class="px-4 pt-6 pb-5 bg-gradient-to-b from-[#1A160B] via-[#131313] to-bgMain border-b border-borderSubtle">
+      <div class="header-top-row flex items-center gap-4">
+        <div class="header-logo-ring relative shrink-0 w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-gradient-to-tr from-brandAmber via-brandYellow to-[#FFF1A8] shadow-[0_0_24px_rgba(245,197,24,0.28)]">
+          <div class="w-full h-full rounded-full bg-[#121212] flex flex-col items-center justify-center border border-brandYellow/40 overflow-hidden">
+            <img src="./imagens/logo.webp" alt="Dani's Burger" class="w-full h-full object-contain p-1" />
+          </div>
+        </div>
+
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white uppercase leading-none">
+              Dani's Burger
+            </h1>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="themeToggleBtn" type="button" aria-label="Alternar tema" title="Alternar tema" class="shrink-0 p-2 rounded-xl bg-brandYellow hover:bg-brandYellowHover border border-brandYellow/40 text-[#0E0E0E] shadow-[0_4px_14px_rgba(245,197,24,0.35)] transition">
+                <svg id="themeIconSun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" stroke-linecap="round"></path>
+                </svg>
+                <svg id="themeIconMoon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </button>
+              <button id="headerCartBtn" type="button" aria-label="Abrir carrinho" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-brandYellow hover:bg-brandYellowHover text-[#0E0E0E] font-extrabold text-xs shadow-[0_4px_14px_rgba(245,197,24,0.35)] transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.5 6h12.5M9 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <span id="headerCartCount" class="px-1.5 py-0.5 rounded-md bg-[#0E0E0E] text-[#F5C518] font-extrabold leading-none">0</span>
+              </button>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-brandAmber font-medium mt-1">@danisburgerg</p>
+          <p class="text-xs font-semibold text-white/90 mt-0.5">Menor preço e maior qualidade!</p>
+
+          <div class="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px]">
+            <div id="statusBadge" class="inline-flex items-center gap-1.5 font-semibold">
+              <span id="statusDot" class="w-2.5 h-2.5 rounded-full"></span>
+              <span id="statusText">Verificando horário...</span>
+            </div>
+            <span class="text-textSecondary">• Seg/Sex/Sáb 19:30–00:00 • Dom 20:00–00:00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-search-wrap mt-5 relative">
+        <svg class="w-4 h-4 text-textSecondary absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5" stroke-linecap="round"></path>
+        </svg>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Buscar lanche, ingrediente ou bebida..."
+          class="w-full bg-bgCard border border-borderSubtle focus:border-brandYellow focus:ring-1 focus:ring-brandYellow/40 rounded-xl pl-10 pr-10 py-2.5 text-sm text-white placeholder:text-textSecondary/70 outline-none transition"
+        />
+        <button
+          id="clearSearchBtn"
+          type="button"
+          class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-textSecondary hover:text-white p-1"
+          aria-label="Limpar busca"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="sticky top-0 z-30 bg-bgMain/95 backdrop-blur-md border-b border-borderSubtle px-3 py-2.5">
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+    </nav>
+
+    <div class="lg:grid lg:grid-cols-[1fr_380px] lg:gap-6 lg:items-start lg:px-4">
+      <div class="min-w-0">
+        <main id="menuContainer" class="px-4 lg:px-0 py-5 space-y-8"></main>
+
+        <div id="emptySearchState" class="hidden px-6 py-14 text-center">
+          <div class="w-14 h-14 mx-auto rounded-full bg-bgCard border border-borderSubtle flex items-center justify-center mb-3">
+            <svg class="w-6 h-6 text-brandYellow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <h3 class="text-base font-semibold text-white">Nenhum item encontrado</h3>
+          <p class="text-xs text-textSecondary mt-1">Tente buscar por "bacon", "picanha", "hot" ou "coca".</p>
+        </div>
+      </div>
+
+      <div id="desktopCartAnchor" class="lg:py-5"></div>
+    </div>
+
+    <footer class="px-4 pt-4 pb-8 text-center border-t border-borderSubtle/60 mt-4 space-y-2">
+      <p class="text-xs text-textSecondary">
+        Dani's Burger • @danisburgerg • WhatsApp: <span class="text-white font-medium">+55 21 98252-7474</span>
+      </p>
+      <p class="text-[11px] text-textSecondary/80">
+        Estr. do Mato Alto, 3156 - Campo Grande, Rio de Janeiro - RJ, 23036-150
+      </p>
+      <div class="pt-1 flex flex-wrap items-center justify-center gap-2.5">
+        <a id="instagramFooterBtn" href="https://www.instagram.com/danisburgerg/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs transition hover:opacity-95">
+          <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+          </svg>
+          <span>Instagram</span>
+        </a>
+        <button id="staffPinBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] transition">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0110 0v4"></path>
+          </svg>
+          <span>PIN equipe</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <div id="floatingCartBar" class="hidden fixed bottom-0 left-0 right-0 z-40 px-3 pb-3 pt-2 bg-gradient-to-t from-black via-black/95 to-transparent pointer-events-none">
+    <div class="max-w-3xl mx-auto pointer-events-auto flex items-center gap-2">
+      <button
+        id="openCartBtn"
+        type="button"
+        class="flex-1 bg-brandYellow hover:bg-brandYellowHover active:scale-[0.99] text-[#0E0E0E] rounded-2xl px-4 py-3.5 shadow-[0_8px_30px_rgba(245,197,24,0.35)] flex items-center justify-between transition"
+      >
+        <div class="flex items-center gap-3">
+          <span id="cartCountBadge" class="min-w-[28px] h-7 px-2 rounded-lg bg-[#0E0E0E] text-brandYellow font-bold text-sm flex items-center justify-center">0</span>
+          <div class="text-left">
+            <p class="text-sm font-extrabold leading-tight">Ver Carrinho</p>
+            <p class="text-[11px] font-medium text-[#2A2200] leading-tight">Toque para finalizar</p>
+          </div>
+        </div>
+        <span id="cartSubtotalText" class="text-base font-extrabold tracking-tight">R$ 0,00</span>
+      </button>
+      <button id="dismissCartBarBtn" type="button" aria-label="Ocultar barra de subtotal" class="shrink-0 w-10 h-10 rounded-xl bg-bgCard hover:bg-bgCardHover border border-borderSubtle text-textSecondary hover:text-white font-bold text-lg flex items-center justify-center shadow-lg transition">×</button>
+    </div>
+  </div>
+
+  <div id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductName" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fadeIn">
+    <div class="w-full max-w-lg bg-[#141414] border border-borderSubtle rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col overflow-hidden animate-slideUp shadow-2xl">
+      <div class="px-5 py-4 border-b border-borderSubtle flex items-start justify-between gap-3 bg-[#1A1A1A]">
+        <div class="flex items-start gap-3 min-w-0">
+          <img id="modalProductImage" src="" alt="" class="hidden w-20 h-20 rounded-xl object-cover border border-borderSubtle shrink-0" onerror="this.classList.add('hidden')" />
+          <div class="min-w-0">
+            <span id="modalCategoryTag" class="inline-block text-[10px] font-bold uppercase tracking-wider text-brandAmber bg-brandAmber/10 border border-brandAmber/30 px-2 py-0.5 rounded-md mb-1.5">Categoria</span>
+            <h2 id="modalProductName" class="font-display text-xl sm:text-2xl font-bold text-white uppercase leading-tight">Nome do Lanche</h2>
+            <p id="modalProductDesc" class="text-xs text-textSecondary mt-1 leading-relaxed">Descrição do lanche</p>
+            <p id="modalProductBasePrice" class="text-base font-extrabold text-brandYellow mt-2">R$ 0,00</p>
+          </div>
+        </div>
+        <button id="closeProductModalBtn" type="button" class="p-2 rounded-full bg-bgCard hover:bg-bgCardHover border border-borderSubtle text-textSecondary hover:text-white transition shrink-0" aria-label="Fechar modal do produto">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"></path></svg>
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto px-5 py-4 space-y-5">
+        <div id="modalExtrasSection">
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="text-sm font-bold text-white flex items-center gap-1.5"><span class="text-brandAmber">▸</span> Turbine seu lanche (Extras)</h3>
+            <span class="text-[11px] text-textSecondary bg-bgCard px-2 py-0.5 rounded-md border border-borderSubtle">Opcional</span>
+          </div>
+          <div id="modalExtrasList" class="grid grid-cols-1 gap-2"></div>
+        </div>
+        <div>
+          <label for="modalNoteInput" class="block text-sm font-bold text-white mb-2 flex items-center gap-1.5"><span class="text-brandAmber">▸</span> Observações</label>
+          <textarea id="modalNoteInput" rows="2" placeholder="Ex: sem milho, sem passas, carne bem passada..." class="w-full bg-bgCard border border-borderSubtle focus:border-brandYellow rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-textSecondary/60 outline-none resize-none transition"></textarea>
+        </div>
+      </div>
+      <div class="px-5 py-4 border-t border-borderSubtle bg-[#1A1A1A] flex items-center gap-3">
+        <div class="flex items-center bg-bgCard border border-borderSubtle rounded-xl overflow-hidden shrink-0">
+          <button id="modalQtyMinus" type="button" aria-label="Diminuir quantidade" class="w-10 h-11 flex items-center justify-center text-white hover:bg-bgCardHover text-lg font-bold transition">−</button>
+          <span id="modalQtyValue" class="w-8 text-center text-sm font-bold text-white">1</span>
+          <button id="modalQtyPlus" type="button" aria-label="Aumentar quantidade" class="w-10 h-11 flex items-center justify-center text-brandYellow hover:bg-bgCardHover text-lg font-bold transition">+</button>
+        </div>
+        <button id="modalAddToCartBtn" type="button" class="flex-1 h-11 bg-brandYellow hover:bg-brandYellowHover active:scale-[0.99] text-[#0E0E0E] font-extrabold text-sm rounded-xl px-4 flex items-center justify-between transition">
+          <span>Adicionar</span>
+          <span id="modalTotalPrice">R$ 0,00</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="cartDrawer" role="dialog" aria-modal="true" aria-label="Seu Pedido" class="hidden fixed inset-0 z-50 bg-black/80 flex justify-end">
+    <div class="w-full max-w-md bg-[#121212] border-l border-borderSubtle h-full flex flex-col shadow-2xl">
+      <div class="shrink-0 px-5 py-4 border-b border-borderSubtle bg-[#1A1A1A] flex items-center justify-between">
+        <div>
+          <h2 class="font-display text-xl font-bold text-white uppercase tracking-wide">Seu Pedido</h2>
+          <p class="text-[11px] text-textSecondary">Dani's Burger • Revise os dados antes de finalizar</p>
+        </div>
+        <button id="closeCartBtn" type="button" class="p-2 rounded-full bg-[#0E0E0E]/15 hover:bg-[#0E0E0E]/25 border border-[#0E0E0E]/25 text-[#0E0E0E] transition" aria-label="Fechar carrinho">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"></path></svg>
+        </button>
+      </div>
+      <div class="flex-1 min-h-0 overflow-y-auto px-5 py-4 space-y-5">
+        <section>
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-brandAmber">Itens selecionados</h3>
+            <button id="clearCartBtn" type="button" class="text-[11px] text-red-400 hover:text-red-300 font-medium">Limpar tudo</button>
+          </div>
+          <div id="cartItemsList" class="space-y-2.5"></div>
+          <div id="cartEmptyMsg" class="hidden py-8 text-center border border-dashed border-borderSubtle rounded-2xl bg-bgCard/50">
+            <p class="text-sm font-medium text-textSecondary">Seu carrinho está vazio.</p>
+            <p class="text-xs text-textSecondary/70 mt-1">Adicione lanches ou bebidas do cardápio.</p>
+          </div>
+        </section>
+
+        <!-- Barra 1: Entrega e Endereço -->
+        <section class="border border-borderSubtle rounded-2xl overflow-hidden bg-bgCard/40">
+          <button id="accDeliveryBtn" type="button" class="w-full px-3.5 py-3 flex items-center justify-between gap-2 text-left bg-bgCard hover:bg-bgCardHover transition">
+            <div class="min-w-0">
+              <span class="block text-xs font-bold uppercase tracking-wider text-brandAmber">1. Entrega e Endereço</span>
+              <span id="accDeliverySummary" class="block text-[11px] text-textSecondary truncate mt-0.5">Entrega • Informe o CEP</span>
+            </div>
+            <svg id="accDeliveryChevron" class="w-4 h-4 text-brandYellow shrink-0 transition-transform rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </button>
+          <div id="accDeliveryBody" class="px-3.5 pb-3.5 pt-2.5 space-y-3 border-t border-borderSubtle">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-brandAmber mb-2">Como deseja receber?</h3>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" data-delivery="entrega" class="delivery-option-btn rounded-xl p-3 border text-left transition">
+                  <p class="text-sm font-bold leading-tight">Entrega</p>
+                  <p class="text-[11px] opacity-80 mt-0.5">Informe o CEP para calcular</p>
+                </button>
+                <button type="button" data-delivery="retirada" class="delivery-option-btn rounded-xl p-3 border text-left transition">
+                  <p class="text-sm font-bold leading-tight">Retirada no local</p>
+                  <p class="text-[11px] opacity-80 mt-0.5">Taxa: Grátis</p>
+                </button>
+              </div>
+              <div id="pickupAddressBox" class="hidden mt-3 bg-bgCard border border-borderSubtle rounded-xl px-3 py-2.5">
+                <p class="text-[11px] font-bold text-brandAmber">Endereço para retirada:</p>
+                <p class="text-xs text-white mt-0.5 leading-relaxed">Estr. do Mato Alto, 3156 - Campo Grande, Rio de Janeiro - RJ, 23036-150</p>
+              </div>
+            </div>
+            <div id="addressFieldsWrapper" class="space-y-3">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label for="customerCep" class="block text-xs text-textSecondary">CEP *</label>
+                <span id="cepStatusText" class="text-[11px] text-textSecondary">Digite os 8 números</span>
+              </div>
+              <div class="relative">
+                <input id="customerCep" type="text" inputmode="numeric" maxlength="9" placeholder="00000-000" class="w-full bg-bgCard border border-borderSubtle focus:border-brandYellow rounded-xl px-3.5 py-2.5 pr-28 text-sm text-white placeholder:text-textSecondary/60 outline-none transition" />
+                <button id="lookupCepBtn" type="button" class="absolute right-2 top-1/2 -translate-y-1/2 text-[11px] font-bold text-brandYellow hover:text-brandYellowHover px-2.5 py-1 rounded-lg bg-[#0E0E0E] border border-borderSubtle transition">Calcular taxa</button>
+              </div>
+            </div>
+            <div class="bg-[#161616] border border-borderSubtle rounded-2xl p-3 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold text-brandAmber">Endereço pelo CEP</span>
+                <span class="text-[10px] text-textSecondary">Preenchido automaticamente</span>
+              </div>
+              <div>
+                <label for="customerStreet" class="block text-[11px] text-textSecondary mb-1">Rua / Logradouro *</label>
+                <input id="customerStreet" type="text" placeholder="Aguardando CEP..." class="w-full bg-bgCard border border-borderSubtle focus:border-brandYellow rounded-xl px-3 py-2 text-xs text-white placeholder:text-textSecondary/60 outline-none transition" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div>
+                  <label for="customerNeighborhood" class="block text-[11px] text-textSecondary mb-1">Bairro *</label>
+                  <input id="customerNeighborhood" type="text" placeholder="Aguardando CEP..." class="w-full bg-bgCard border border-borderSubtle focus:border-brandYellow rounded-xl px-3 py-2 text-xs text-white placeholder:text-textSecondary/60 outline-none transition" />
+                </div>
+                <div>
+                  <label for="customerCityUf" class="block text-[11px] text-textSecondary mb-1">Cidade / UF</label>
+                  <input id="customerCityUf" type="text" readonly placeholder="Aguardando CEP..." class="w-full bg-[#101010] border border-borderSubtle/70 rounded-xl px-3 py-2 text-xs text-textSecondary outline-none cursor-default" />
+                </div>
+              </div>
+            </div>
+            <div>
+              <span class="block text-xs text-textSecondary mb-1.5">Tipo de moradia *</span>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-housing="Casa" class="housing-option-btn rounded-xl px-2.5 py-2 border text-xs font-bold transition">Casa</button>
+                <button type="button" data-housing="Condomínio" class="housing-option-btn rounded-xl px-2.5 py-2 border text-xs font-bold transition">Condomínio</button>
+                <button type="button" data-housing="Apartamento" class="housing-option-btn rounded-xl px-2.5 py-2 border text-xs font-bold transition">Apartamento</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="customerNumber" class="block text-xs text-textSecondary mb-1">Número *</label>
+                <input id="customerNumber" type="text" placeholder="Ex: 123 ou Casa 02" class="w-full bg-bgCard border border-borderSubtle focus:border-brandYellow rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-textSecondary/60 outline-none transition" />
+              </div>
+              <div id="customerComplementWrapper" class="hidden">
+                <label for="customerComplement" class="block text-xs text-textSecondary mb-1">Bloco / Apto / Casa *</label>
+                <input id="customerComplement" type="text" placeholder="Ex: Bloco B, Apto 204 / Casa 10" class="w-full bg-bgCard border border-borderSubtle focus:border-brandYellow rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-textSecondary/60 outline-none transition" />
+              </div>
+            </div>
+            <div>
+              <label for="customerRef" class="block text-xs text-textSecondary mb-1">Ponto de referência</label>
+              <input id="customerRef" type="text" placeholder="Ex: Próximo à padaria" class="w-full bg-bgCard border border-borderSubtle focus:border-brandYellow rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-textSecondary/60 outline-none transition" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Barra 2: Seus Dados, Pagamento e Cupom -->
+        <section class="border border-borderSubtle rounded-2xl overflow-hidden bg-bgCard/40">
+          <button id="accPaymentBtn" type="button" class="w-full px-3.5 py-3 flex items-center justify-between gap-2 text-left bg-bgCard hover:bg-bgCardHover transition">
+            <div class="min-w-0">
+              <span class="block text-xs font-bold uppercase tracking-wider text-brandAmber">2. Seus Dados, Pagamento e Cupom</span>
+              <span id="accPaymentSummary" class="block text-[11px] text-textSecondary truncate mt-0.5">Pix • Informe seu nome</span>
+            </div>
+            <svg id="accPaymentChevron" class="w-4 h-4 text-brandYellow shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </button>
+          <div id="accPaymentBody" class="hidden px-3.5 pb-3.5 pt-2.5 space-y-3 border-t border-borderSubtle">
+            <div>
+              <label for="customerName" class="block text-xs text-textSecondary mb-1">Nome completo *</label>
+              <input id="customerName" type="text" placeholder="Ex: João Silva" class="w-full bg-bgCard border border-borderSubtle focus:border-brandYellow rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-textSecondary/60 outline-none transition" />
+            </div>
+            <div class="pt-2 border-t border-borderSubtle">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-brandAmber mb-2.5">Forma de pagamento</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-payment="Pix" class="payment-option-btn rounded-xl px-3 py-2.5 border text-xs font-bold transition">Pix</button>
+            <button type="button" data-payment="Cartão de Débito" class="payment-option-btn rounded-xl px-3 py-2.5 border text-xs font-bold transition">Cartão de Débito</button>
+            <button type="button" data-payment="Cartão de Crédito" class="payment-option-btn rounded-xl px-3 py-2.5 border text-xs font-bold transition">Cartão de Crédito</button>
+            <button type="button" data-payment="Dinheiro" class="payment-option-btn rounded-xl px-3 py-2.5 border text-xs font-bold transition">Dinheiro</button>
+          </div>
+          <div id="cardSurchargeNotice" class="hidden mt-3 bg-brandAmber/10 border border-brandAmber/30 rounded-xl px-3 py-2 text-[11px] text-brandAmber leading-snug"></div>
+          <div id="changeFieldWrapper" class="hidden mt-3">
+            <label for="cashChangeInput" class="block text-xs text-textSecondary mb-1">Troco para quanto?</label>
+            <input id="cashChangeInput" type="text" placeholder="Ex: R$ 50,00 (ou deixe em branco se não precisar)" class="w-full bg-bgCard border border-borderSubtle focus:border-brandYellow rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-textSecondary/60 outline-none transition" />
+          </div>
+            <div class="pt-3 border-t border-borderSubtle">
+              <div class="flex items-center gap-2">
+                <input id="couponInput" type="text" placeholder="Cupom de desconto" class="flex-1 min-w-0 bg-bgCard border border-borderSubtle focus:border-brandYellow rounded-full px-3.5 py-1.5 text-xs text-white placeholder:text-textSecondary/60 uppercase outline-none transition" />
+                <button id="applyCouponBtn" type="button" class="shrink-0 bg-brandYellow hover:bg-brandYellowHover text-[#0E0E0E] font-extrabold text-xs px-3.5 py-1.5 rounded-full transition">Aplicar</button>
+              </div>
+              <div class="mt-1.5 flex items-center justify-between gap-2 px-1">
+                <span id="couponFeedback" class="hidden text-[11px] font-semibold text-emerald-400"></span>
+                <button id="removeCouponBtn" type="button" class="hidden text-[11px] font-bold text-red-400 hover:text-red-300 underline">Remover</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="shrink-0 px-5 py-4 border-t border-borderSubtle bg-[#1A1A1A] space-y-2.5">
+        <div class="flex justify-between text-xs text-textSecondary"><span>Subtotal</span><span id="checkoutSubtotal">R$ 0,00</span></div>
+        <div class="flex justify-between text-xs text-textSecondary"><span>Taxa de entrega</span><span id="checkoutDeliveryFee">R$ 5,00</span></div>
+        <div class="flex justify-between items-center text-base font-extrabold text-white pt-1.5 border-t border-borderSubtle"><span>Total Final</span><span id="checkoutTotal" class="bg-brandYellow text-[#0E0E0E] font-extrabold text-sm px-2.5 py-1 rounded-lg shadow-[0_4px_14px_rgba(245,197,24,0.35)]">R$ 0,00</span></div>
+        <p id="checkoutError" class="hidden text-xs text-red-400 font-medium"></p>
+        <button id="finishOrderBtn" type="button" class="w-full h-12 bg-brandYellow hover:bg-brandYellowHover active:scale-[0.99] text-[#0E0E0E] font-extrabold text-sm rounded-xl transition flex items-center justify-center gap-2 shadow-lg">
+          <span>Finalizar Pedido</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="orderConfirmModal" role="dialog" aria-modal="true" aria-label="Pedido Pronto para Envio" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn">
+    <div class="w-full max-w-lg bg-[#141414] border border-brandYellow/40 rounded-3xl overflow-hidden shadow-2xl animate-slideUp flex flex-col max-h-[90vh]">
+      <div class="px-5 py-4 bg-[#1A1A1A] border-b border-borderSubtle flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-brandYellow/15 border border-brandYellow/40 flex items-center justify-center text-brandYellow">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </div>
+          <div>
+            <h2 class="font-display text-lg font-bold text-white uppercase leading-none">Pedido Pronto para Envio</h2>
+            <p class="text-[11px] text-textSecondary mt-1">WhatsApp de destino: <span class="text-white font-semibold">+55 21 98252-7474</span></p>
+          </div>
+        </div>
+        <button id="closeConfirmModalBtn" type="button" aria-label="Fechar confirmação do pedido" class="p-2 rounded-full bg-bgCard hover:bg-bgCardHover text-textSecondary hover:text-white border border-borderSubtle">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"></path></svg>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto flex-1">
+        <p class="text-xs text-textSecondary mb-2.5">Confira abaixo o resumo formatado para o WhatsApp da <strong class="text-white">Dani's Burger</strong>:</p>
+        <pre id="formattedOrderText" class="bg-[#0E0E0E] border border-borderSubtle rounded-2xl p-4 text-xs text-gray-200 whitespace-pre-wrap font-mono leading-relaxed"></pre>
+      </div>
+      <div class="px-5 py-4 bg-[#1A1A1A] border-t border-borderSubtle flex flex-col sm:flex-row gap-2.5">
+        <button id="copyOrderBtn" type="button" class="flex-1 h-11 bg-bgCard hover:bg-bgCardHover border border-borderSubtle text-white font-bold text-xs sm:text-sm rounded-xl transition flex items-center justify-center gap-2">
+          <svg class="w-4 h-4 text-brandYellow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path></svg>
+          <span>Copiar Resumo</span>
+        </button>
+        <button id="simulateSendBtn" type="button" class="flex-1 h-11 bg-brandYellow hover:bg-brandYellowHover text-[#0E0E0E] font-extrabold text-xs sm:text-sm rounded-xl transition flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <span>Enviar no WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="staffPinModal" role="dialog" aria-modal="true" aria-label="PIN equipe" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn">
+    <div class="w-full max-w-md bg-[#141414] border border-borderSubtle rounded-3xl overflow-hidden shadow-2xl animate-slideUp flex flex-col max-h-[85vh]">
+      <div class="px-5 py-4 bg-[#1A1A1A] border-b border-borderSubtle flex items-center justify-between">
+        <div>
+          <h2 class="font-display text-lg font-bold text-white uppercase leading-none">PIN equipe</h2>
+          <p class="text-[11px] text-textSecondary mt-1">Controle de disponibilidade do cardápio</p>
+        </div>
+        <button id="closeStaffPinModalBtn" type="button" aria-label="Fechar modal PIN equipe" class="p-2 rounded-full bg-bgCard hover:bg-bgCardHover text-textSecondary hover:text-white border border-borderSubtle">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"></path></svg>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div id="staffPinAuthBox" class="space-y-3">
+          <label for="staffPinInput" class="block text-xs text-textSecondary">Digite o PIN da equipe</label>
+          <div class="flex items-center gap-2">
+            <input id="staffPinInput" type="password" inputmode="numeric" placeholder="••••" class="flex-1 bg-bgCard border border-borderSubtle focus:border-brandYellow rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition" />
+            <button id="staffPinSubmitBtn" type="button" class="bg-brandYellow hover:bg-brandYellowHover text-[#0E0E0E] font-extrabold text-xs px-4 py-2.5 rounded-xl transition">Validar</button>
+          </div>
+          <p id="staffPinError" class="hidden text-xs text-red-400 font-medium"></p>
+        </div>
+        <div id="staffItemsPanel" class="hidden space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[60] bg-[#1F1F1F] border border-brandYellow/50 text-white px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 text-xs sm:text-sm font-semibold animate-slideUp">
+    <span class="w-2 h-2 rounded-full bg-brandYellow"></span>
+    <span id="toastText">Mensagem</span>
+  </div>
+
+  <script>
+    const SHEETS_PIN_ENDPOINT = '';
+    // Bloco de configuração de PIN e adaptador da equipe (modo memória / demonstração)
+    const STAFF_DEMO_CONFIG = { pin: '1234', mode: 'memory', sheetsEndpoint: SHEETS_PIN_ENDPOINT || '' };
+    const staffAdapter = {
+      toggleProductAvailability(id) {
+        const isOff = state.unavailableIds.includes(id);
+        state.unavailableIds = isOff ? state.unavailableIds.filter(x => x !== id) : [...state.unavailableIds, id];
+        renderMenu();
+        return !isOff;
+      },
+      createCoupon(code, type, value, label) {
+        const cleanCode = String(code || '').trim().toUpperCase();
+        if (!cleanCode) return false;
+        COUPONS[cleanCode] = { type: type === 'percent' ? 'percent' : 'fixed', value: Number(value) || 0, firstOrderOnly: false, active: true, label: label || cleanCode };
+        return true;
+      },
+      toggleCoupon(code) {
+        if (!COUPONS[code]) return false;
+        COUPONS[code].active = !COUPONS[code].active;
+        if (!COUPONS[code].active && state.appliedCoupon === code) {
+          state.appliedCoupon = null;
+          updateCartUI();
+        }
+        return COUPONS[code].active;
+      },
+      deleteCoupon(code) {
+        if (!COUPONS[code]) return false;
+        if (state.appliedCoupon === code) {
+          state.appliedCoupon = null;
+          updateCartUI();
+        }
+        delete COUPONS[code];
+        return true;
+      }
+    };
+
+    // Fotos: preencher item.image com ./assets/... ou URL; bebidas podem usar foto ilustrativa padrão
+    const STORE_PHONE_DISPLAY = '+55 21 98252-7474';
+    const STORE_ADDRESS = 'Estr. do Mato Alto, 3156 - Campo Grande, Rio de Janeiro - RJ, 23036-150';
+    const CARD_SURCHARGE_PERCENT = 0;
+    const CARD_SURCHARGE_NOTE = 'Pequeno acréscimo na maquininha para pagamentos no cartão.';
+    const STORAGE_KEY = 'danis_burger_state_v3';
+    const SUBTOTAL_BAR_DISMISSED_KEY = 'danis_subtotal_bar_dismissed';
+    const FIRST_ORDER_KEY = 'danis_burger_first_order_done';
+    const COUPONS = {
+      PRIMEIRA10: { type: 'percent', value: 10, firstOrderOnly: true, active: true, label: '10% OFF (1ª compra)' },
+      DANIS5: { type: 'fixed', value: 5, firstOrderOnly: false, active: true, label: 'R$ 5,00 OFF' },
+    };
+    const DEFAULT_DELIVERY_FEE = 10.00;
+    const DELIVERY_FEE_ZONES = [
+      { label: 'Mato Alto / Campo Grande (23036)', prefixes: ['23036'], fee: 5.00 },
+      { label: 'Guaratiba / Ilha / Barra (estimativa)', prefixes: ['23020', '23026', '23027', '23028'], fee: 5.00 },
+      { label: 'Pedra de Guaratiba (estimativa)', prefixes: ['23025', '23030', '23032'], fee: 7.00 },
+      { label: 'Sepetiba / Campo Grande (estimativa)', prefixes: ['23035', '23040', '23045', '23050', '23052', '23055', '23056', '23057', '23058', '23059', '23060', '23065', '23070', '23075', '23080', '23082', '23085', '23090', '23092', '23095'], fee: 10.00 },
+      { label: 'Recreio dos Bandeirantes (estimativa)', prefixes: ['22790', '22795'], fee: 12.00 },
+    ];
+    const CATEGORIES = [
+      { id: 'hamburgueres', label: 'Hambúrgueres' },
+      { id: 'especiais', label: 'Especiais & Picanha' },
+      { id: 'hotdogs', label: 'Hot Dogs' },
+      { id: 'bebidas', label: 'Bebidas' },
+    ];
+    const EXTRAS_DATA = [
+      { id: 'ext-ovo', name: 'Ovo', price: 2.00 },
+      { id: 'ext-carne', name: 'Carne', price: 3.00 },
+      { id: 'ext-frango', name: 'Frango', price: 4.00 },
+      { id: 'ext-picanha', name: 'Picanha', price: 5.00 },
+      { id: 'ext-cheddar', name: 'Cheddar', price: 3.00 },
+      { id: 'ext-presunto', name: 'Presunto', price: 3.00 },
+      { id: 'ext-mussarela', name: 'Mussarela', price: 3.00 },
+      { id: 'ext-bacon', name: 'Bacon', price: 3.00 },
+      { id: 'ext-maio-temp', name: 'Maionese Temperada', price: 2.00 },
+      { id: 'ext-maio-bacon', name: 'Maionese de Bacon', price: 3.00 },
+    ];
+    const MENU_ITEMS = [
+      { id: 'h-1', category: 'hamburgueres', name: 'Hambúrguer', price: 9.00, description: '1 carne, mostarda, ketchup, maionese, maionese temperada, alface, tomate, milho, ervilha e batata palha', allowExtras: true, image: './hamburguer/hamburguer.png' },
+      { id: 'h-2', category: 'hamburgueres', name: 'X-Burguer', price: 10.00, description: '1 carne, queijo, mostarda, ketchup, maionese, maionese temperada, alface, tomate, milho, ervilha e batata palha', allowExtras: true, image: './hamburguer/xburguer.jpg' },
+      { id: 'h-3', category: 'hamburgueres', name: 'X-Egg', price: 12.00, description: '1 carne, ovo, queijo, mostarda, ketchup, maionese, maionese temperada, alface, tomate, milho, ervilha e batata palha', allowExtras: true, image: './hamburguer/xegg.webp' },
+      { id: 'h-4', category: 'hamburgueres', name: 'X-Bacon', price: 15.00, description: '1 carne, bacon, queijo, mostarda, ketchup, maionese, maionese temperada, alface, tomate, milho, ervilha e batata palha', allowExtras: true, image: './hamburguer/xbacon.webp' },
+      { id: 'h-5', category: 'hamburgueres', name: 'X-Tudo', price: 15.00, description: '1 carne, ovo, queijo, presunto, bacon, mostarda, ketchup, maionese, maionese temperada, alface, tomate, milho, ervilha e batata palha', allowExtras: true, image: './hamburguer/xtudo.webp' },
+      { id: 'e-1', category: 'especiais', name: 'Bacon Gentíl', price: 16.00, description: '1 carne, queijo, bacon, maionese de bacon, mostarda, ketchup, alface, tomate, milho, ervilha e batata palha', allowExtras: true, image: './especiais/bacongentil.png' },
+      { id: 'e-2', category: 'especiais', name: 'Gentilíssimo', price: 18.00, description: '2 carnes, 2 ovos, queijo, presunto, bacon, cheddar, mostarda, ketchup, maionese, maionese temperada, alface, tomate, milho, ervilha e batata palha', allowExtras: true, image: './especiais/Gentilíssimo.png' },
+      { id: 'e-3', category: 'especiais', name: 'Triplo', price: 22.00, description: '3 carnes, 3 ovos, queijo, presunto, bacon, cheddar, mostarda, ketchup, maionese, maionese temperada, alface, tomate, milho, ervilha e batata palha', allowExtras: true, image: './especiais/triplo.png' },
+      { id: 'e-4', category: 'especiais', name: 'X-Frango', price: 16.00, description: '1 filé de frango, queijo, cheddar, mostarda, ketchup, maionese, maionese temperada, alface, tomate, milho, ervilha e batata palha', allowExtras: true, image: './especiais/xfrango.webp' },
+      { id: 'e-5', category: 'especiais', name: 'X-Tudo de Frango', price: 18.00, description: '1 filé de frango, ovo, bacon, queijo, presunto, mostarda, ketchup, maionese, maionese temperada, alface, tomate, milho, ervilha e batata palha', allowExtras: true, image: './especiais/xtudodefrango.webp' },
+      { id: 'e-6', category: 'especiais', name: 'Gentilíssimo de Frango', price: 20.00, description: '2 filés de frango, 2 ovos, bacon, queijo, presunto, mostarda, ketchup, maionese, maionese temperada, alface, tomate, milho, ervilha, batata palha e cheddar', allowExtras: true, image: './especiais/GentilíssimodeFrango.webp' },
+      { id: 'e-7', category: 'especiais', name: 'Triplo Frango', price: 23.00, description: '3 filés de frango, 3 ovos, bacon, queijo, presunto, mostarda, ketchup, maionese, maionese temperada, alface, tomate, milho, ervilha e batata palha', allowExtras: true, image: './especiais/TriploFrango.webp' },
+      { id: 'e-8', category: 'especiais', name: 'Big Gentíl', price: 20.00, description: '3 fatias de pão, 2 carnes, 2 ovos, queijo, bacon, molho Bily Jack, ketchup, maionese temperada, alface e tomate', allowExtras: true, image: './especiais/BigGentil.webp' },
+      { id: 'e-9', category: 'especiais', name: 'Big Bacon', price: 20.00, description: '3 fatias de pão, 2 carnes, 2x bacon, queijo, maionese de bacon, ketchup, alface e tomate', allowExtras: true, image: './especiais/BigBaco.webp' },
+      { id: 'e-10', category: 'especiais', name: 'X-Picanha', price: 15.00, description: '1 carne de picanha, queijo, molho barbecue, maionese temperada, alface e tomate', allowExtras: true, image: './especiais/xPicanha.webp' },
+      { id: 'e-11', category: 'especiais', name: 'Gentíl Picanha', price: 20.00, description: '1 carne de picanha, ovo, queijo, bacon, molho barbecue, maionese temperada, alface e tomate', allowExtras: true, image: './especiais/GentilPicanh.webp' },
+      { id: 'e-12', category: 'especiais', name: 'Big Picanha', price: 25.00, description: '2 carnes de picanha, 2 ovos, queijo, bacon, molho barbecue, maionese temperada, alface e tomate', allowExtras: true, image: './especiais/BigPicanha.webp' },
+      { id: 'e-13', category: 'especiais', name: 'Gigantil', price: 35.00, description: '5 carnes, 5 ovos, bacon, 2x cheddar, queijo, presunto, ketchup, maionese, maionese verde, alface, tomate, milho, ervilha e batata palha', allowExtras: true, image: './especiais/Gigantil.webp' },
+      { id: 'hd-1', category: 'hotdogs', name: 'Hot Salsicha', price: 12.00, description: '1 salsicha, molho, mostarda, ketchup, maionese, maionese temperada, milho, ervilha, queijo ralado, batata palha, azeitona, ovo de codorna e passa', allowExtras: true, image: './hotdog/hotsalsicha.webp' },
+      { id: 'hd-2', category: 'hotdogs', name: 'Dog Salsicha', price: 13.00, description: '2 salsichas, bacon, cheddar, molho, mostarda, ketchup, maionese, maionese temperada, milho, ervilha, queijo ralado, batata palha, azeitona, ovo de codorna e passas', allowExtras: true, image: './hotdog/dogsalsicha.webp' },
+      { id: 'hd-3', category: 'hotdogs', name: 'Hot Linguiça', price: 14.00, description: '1 linguiça, molho, mostarda, ketchup, maionese, maionese temperada, milho, ervilha, queijo ralado, batata palha, azeitona, ovo de codorna e passas', allowExtras: true, image: '' },
+      { id: 'hd-4', category: 'hotdogs', name: 'Dog Linguiça', price: 16.00, description: '2 linguiças, bacon, cheddar, molho, mostarda, ketchup, maionese, maionese temperada, milho, ervilha, queijo ralado, batata palha, azeitona, ovo de codorna e passas', allowExtras: true, image: './hotdog/doglinguiça.webp' },
+      { id: 'b-1', category: 'bebidas', name: 'Guaracamp', price: 3.00, description: 'Copo gelado tradicional.', allowExtras: false, image: './bebidas/Guaracamp.jpg' },
+      { id: 'b-2', category: 'bebidas', name: 'Coca Lata', price: 7.00, description: 'Lata 350ml bem gelada.', allowExtras: false, image: './bebidas/cocacolata.jpg' },
+      { id: 'b-3', category: 'bebidas', name: 'Coca 2L', price: 15.00, description: 'Garrafa 2 litros para dividir.', allowExtras: false, image: './bebidas/Cocacola2l.jpg' },
+      { id: 'b-4', category: 'bebidas', name: 'Guaraná 1L', price: 9.00, description: 'Garrafa 1 litro gelada.', allowExtras: false, image: './bebidas/GuaranáAntarctica.jpg' },
+    ];
+    const state = { activeCategory: 'hamburgueres', searchQuery: '', cart: [], cartBarDismissed: false, activeCartAccordion: 'delivery', deliveryType: 'entrega', deliveryFee: DEFAULT_DELIVERY_FEE, deliveryZoneLabel: 'Informe o CEP abaixo', deliveryFeeCalculated: false, housingType: 'Casa', paymentMethod: 'Pix', appliedCoupon: null, unavailableIds: [], selectedProduct: null, modalQty: 1, modalSelectedExtras: [], lastFormattedOrder: '', lastCepFetched: '' };
+    let sectionObserver = null;
+    function escapeHtml(str) { return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+    function formatCurrency(value) { return Number(value || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
+    function formatCep(value) { const d = String(value ?? '').replace(/\D/g, '').slice(0, 8); return d.length <= 5 ? d : `${d.slice(0, 5)}-${d.slice(5)}`; }
+    function resolveDeliveryFeeByCep(digits) { const clean = String(digits ?? '').replace(/\D/g, ''); if (clean.length !== 8) return { matched: false, fee: DEFAULT_DELIVERY_FEE, label: 'Informe o CEP abaixo' }; const p5 = clean.slice(0, 5); const found = DELIVERY_FEE_ZONES.find((z) => z.prefixes.includes(p5)); return found ? { matched: true, fee: found.fee, label: `${found.label} (${formatCurrency(found.fee)})` } : { matched: false, fee: DEFAULT_DELIVERY_FEE, label: `Faixa padrão (${formatCurrency(DEFAULT_DELIVERY_FEE)})` }; }
+    function applyDeliveryFeeByCep(digits) { const r = resolveDeliveryFeeByCep(digits); state.deliveryFee = r.fee; state.deliveryZoneLabel = r.label; state.deliveryFeeCalculated = true; updateCartUI(); return r; }
+    function showToast(message) { const t = document.getElementById('toast'); document.getElementById('toastText').textContent = message; t.classList.remove('hidden'); clearTimeout(window.__toastTimer); window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2800); }
+    function saveState() { /* No-op: do not persist cart or customer data in localStorage */ }
+    function loadState() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (_) {}
+      try {
+        state.cartBarDismissed = localStorage.getItem(SUBTOTAL_BAR_DISMISSED_KEY) === '1';
+      } catch (_) {}
+    }
+    function setCepStatus(message, colorClass = 'text-textSecondary') { const el = document.getElementById('cepStatusText'); if (!el) return; el.textContent = message; el.className = `text-[11px] ${colorClass}`; }
+    async function lookupCep(force = false) { const cepInput = document.getElementById('customerCep'); const digits = cepInput.value.replace(/\D/g, ''); if (digits.length !== 8) { setCepStatus('CEP inválido (8 dígitos)', 'text-red-400'); return; } const feeResult = applyDeliveryFeeByCep(digits); if (!force && digits === state.lastCepFetched) { saveState(); return; } setCepStatus('Buscando CEP...', 'text-brandYellow'); try { const res = await fetch(`https://viacep.com.br/ws/${digits}/json/`); if (!res.ok) throw new Error(); const data = await res.json(); if (data.erro) { state.lastCepFetched = ''; setCepStatus('CEP não encontrado', 'text-red-400'); return; } state.lastCepFetched = digits; if (data.logradouro) document.getElementById('customerStreet').value = data.logradouro; if (data.bairro) document.getElementById('customerNeighborhood').value = data.bairro; document.getElementById('customerCityUf').value = data.localidade && data.uf ? `${data.localidade} / ${data.uf}` : ''; setCepStatus(!data.logradouro || !data.bairro ? 'CEP genérico: complete rua/bairro' : feeResult.matched ? `Taxa aplicada: ${formatCurrency(feeResult.fee)}` : 'Endereço atualizado', !data.logradouro || !data.bairro ? 'text-brandAmber' : 'text-emerald-400'); saveState(); } catch (_) { setCepStatus('Erro ao consultar CEP', 'text-red-400'); } }
+    function updateStoreStatusBadge() { const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()); const getP = (t) => parts.find((p) => p.type === t)?.value || ''; const wd = getP('weekday'); const mins = Number(getP('hour')) * 60 + Number(getP('minute')); const isOpen = (['Mon', 'Fri', 'Sat'].includes(wd) && mins >= 1170 && mins < 1440) || (wd === 'Sun' && mins >= 1200 && mins < 1440); const badge = document.getElementById('statusBadge'); const dot = document.getElementById('statusDot'); const text = document.getElementById('statusText'); badge.className = isOpen ? 'inline-flex items-center gap-1.5 font-semibold text-emerald-400' : 'inline-flex items-center gap-1.5 font-semibold text-red-400'; dot.className = isOpen ? 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse' : 'w-2.5 h-2.5 rounded-full bg-red-400'; text.textContent = isOpen ? 'Aberto agora' : 'Fechado no momento'; }
+    function renderCategoryTabs() { const container = document.getElementById('categoryTabs'); container.innerHTML = CATEGORIES.map((cat) => `<button type="button" data-cat="${escapeHtml(cat.id)}" class="cat-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap border ${state.activeCategory === cat.id ? 'bg-brandYellow text-[#0E0E0E] border-brandYellow shadow-[0_0_16px_rgba(245,197,24,0.25)]' : 'bg-bgCard text-textSecondary border-borderSubtle hover:text-white hover:border-brandAmber/40'}">${escapeHtml(cat.label)}</button>`).join(''); container.querySelectorAll('.cat-tab').forEach((btn) => btn.addEventListener('click', (e) => { e.preventDefault(); const targetCat = btn.dataset.cat; if (state.activeCategory === targetCat) return; state.activeCategory = targetCat; renderCategoryTabs(); requestAnimationFrame(() => { const sec = document.getElementById(`section-${targetCat}`); if (sec) { window.scrollTo({ top: sec.getBoundingClientRect().top + window.scrollY - 68, behavior: 'auto' }); } }); })); const activeBtn = container.querySelector(`[data-cat="${state.activeCategory}"]`); if (activeBtn) activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); }
+    function setupSectionObserver() { if (sectionObserver) sectionObserver.disconnect(); if (!('IntersectionObserver' in window)) return; const sections = document.querySelectorAll('#menuContainer > section[id^="section-"]'); if (!sections.length) return; sectionObserver = new IntersectionObserver((entries) => { const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio); if (visible.length) { const catId = visible[0].target.id.replace('section-', ''); if (catId && catId !== state.activeCategory) { state.activeCategory = catId; renderCategoryTabs(); } } }, { rootMargin: '-80px 0px -60% 0px', threshold: [0.1, 0.35, 0.6] }); sections.forEach((s) => sectionObserver.observe(s)); }
+    function renderMenu() {
+      const container = document.getElementById('menuContainer');
+      const emptyState = document.getElementById('emptySearchState');
+      const q = state.searchQuery.trim().toLowerCase();
+      let totalMatches = 0;
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const items = MENU_ITEMS.filter((i) => i.category === cat.id && (!q || i.name.toLowerCase().includes(q) || i.description.toLowerCase().includes(q)));
+        if (!items.length) return '';
+        totalMatches += items.length;
+        return `<section id="section-${escapeHtml(cat.id)}" class="scroll-mt-20">
+          <div class="w-full bg-brandYellow text-[#0E0E0E] rounded-xl px-4 py-2.5 mb-3.5 shadow-[0_4px_16px_rgba(245,197,24,0.2)] flex items-center justify-between gap-2">
+            <h2 class="font-display text-lg sm:text-xl font-bold uppercase tracking-wide flex items-center gap-2 leading-none">
+              <span class="text-[#0E0E0E] text-sm">▸</span>${escapeHtml(cat.label)}
+            </h2>
+            <span class="shrink-0 bg-[#0E0E0E] text-brandYellow text-[11px] font-extrabold px-2.5 py-1 rounded-lg uppercase tracking-wide">${items.length} ${items.length === 1 ? 'item' : 'itens'}</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 items-stretch gap-3">
+            ${items.map((item) => {
+              const isOff = state.unavailableIds.includes(item.id);
+              return `<article data-item-id="${escapeHtml(item.id)}" class="menu-card group bg-bgCard hover:bg-bgCardHover border border-borderSubtle hover:border-brandYellow/50 rounded-2xl p-4 cursor-pointer transition relative flex items-stretch gap-[14px] h-full ${isOff ? 'opacity-60 grayscale' : ''}">
+                ${item.image ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" style="width:104px;min-width:104px;height:104px;object-fit:cover;border-radius:12px;flex-shrink:0;" class="border border-borderSubtle" onerror="this.remove()" />` : ''}
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;padding-right:44px;">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="text-base font-bold text-white group-hover:text-brandYellow transition leading-snug">${escapeHtml(item.name)}</h3>
+                    <span class="bg-brandYellow text-[#0E0E0E] font-extrabold text-xs px-2.5 py-1 rounded-lg shadow-[0_4px_14px_rgba(245,197,24,0.35)] shrink-0 whitespace-nowrap">${formatCurrency(item.price)}</span>
+                  </div>
+                  <p class="text-xs text-textSecondary mt-1 leading-relaxed">${escapeHtml(item.description)}</p>
+                  <div style="margin-top:auto;" class="pt-2.5 flex items-center gap-1.5 text-[11px] font-semibold text-brandAmber">
+                    <span>${item.allowExtras ? 'Personalizar + Extras' : 'Ver detalhes'}</span>
+                    ${isOff ? '<span class="text-red-400 font-bold ml-1.5">(Indisponível)</span>' : ''}
+                  </div>
+                </div>
+                <button type="button" aria-label="Adicionar ${escapeHtml(item.name)}" class="absolute right-[14px] bottom-[14px] w-9 h-9 rounded-xl bg-brandYellow hover:bg-brandYellowHover text-[#0E0E0E] font-extrabold flex items-center justify-center shadow-[0_4px_14px_rgba(245,197,24,0.35)] transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </button>
+              </article>`;
+            }).join('')}
+          </div>
+        </section>`;
+      }).join('');
+      emptyState.classList.toggle('hidden', totalMatches > 0);
+      container.querySelectorAll('.menu-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const id = card.dataset.itemId;
+          const item = MENU_ITEMS.find((i) => i.id === id);
+          if (item) openProductModal(item);
+        });
+      });
+    }
+
+    function openProductModal(item) {
+      state.selectedProduct = item;
+      state.modalQty = 1;
+      state.modalExtrasQty = {};
+      EXTRAS_DATA.forEach((ext) => { state.modalExtrasQty[ext.id] = 0; });
+      const catObj = CATEGORIES.find((c) => c.id === item.category);
+      const mImg = document.getElementById('modalProductImage');
+      if (mImg) {
+        if (item.image) {
+          mImg.src = item.image;
+          mImg.alt = item.name;
+          mImg.classList.remove('hidden');
+        } else {
+          mImg.src = '';
+          mImg.alt = '';
+          mImg.classList.add('hidden');
+        }
+      }
+      document.getElementById('modalCategoryTag').textContent = catObj ? catObj.label : '';
+      document.getElementById('modalProductName').textContent = item.name;
+      document.getElementById('modalProductDesc').textContent = item.description;
+      document.getElementById('modalProductBasePrice').textContent = formatCurrency(item.price);
+      document.getElementById('modalNoteInput').value = '';
+      document.getElementById('modalQtyValue').textContent = '1';
+      const section = document.getElementById('modalExtrasSection');
+      const list = document.getElementById('modalExtrasList');
+      if (item.allowExtras) {
+        section.classList.remove('hidden');
+        list.innerHTML = EXTRAS_DATA.map((ext) => `<div class="flex items-center justify-between bg-bgCard hover:bg-bgCardHover border border-borderSubtle rounded-xl px-3.5 py-2.5 transition"><span class="text-sm font-medium text-white">${escapeHtml(ext.name)}</span><div class="flex items-center gap-3"><span class="text-xs font-bold text-brandYellow">+ ${formatCurrency(ext.price)}</span><div class="flex items-center bg-[#0E0E0E] border border-borderSubtle rounded-lg overflow-hidden shrink-0"><button type="button" data-extra-minus="${escapeHtml(ext.id)}" class="w-7 h-7 flex items-center justify-center text-white hover:bg-bgCardHover text-sm font-bold transition">−</button><span data-extra-qty-val="${escapeHtml(ext.id)}" class="w-6 text-center text-xs font-bold text-white">0</span><button type="button" data-extra-plus="${escapeHtml(ext.id)}" class="w-7 h-7 flex items-center justify-center text-brandYellow hover:bg-bgCardHover text-sm font-bold transition">+</button></div></div></div>`).join('');
+        list.querySelectorAll('[data-extra-minus]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.extraMinus;
+            if (state.modalExtrasQty[id] > 0) {
+              state.modalExtrasQty[id] -= 1;
+              const span = list.querySelector(`[data-extra-qty-val="${id}"]`);
+              if (span) span.textContent = state.modalExtrasQty[id];
+              updateModalTotal();
+            }
+          });
+        });
+        list.querySelectorAll('[data-extra-plus]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.extraPlus;
+            state.modalExtrasQty[id] = (state.modalExtrasQty[id] || 0) + 1;
+            const span = list.querySelector(`[data-extra-qty-val="${id}"]`);
+            if (span) span.textContent = state.modalExtrasQty[id];
+            updateModalTotal();
+          });
+        });
+      } else {
+        section.classList.add('hidden');
+        list.innerHTML = '';
+      }
+      updateModalTotal();
+      document.getElementById('productModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+    function closeProductModal() { document.getElementById('productModal').classList.add('hidden'); document.body.classList.remove('overflow-hidden'); state.selectedProduct = null; }
+    function updateModalTotal() {
+      if (!state.selectedProduct) return;
+      let extrasSum = 0;
+      if (state.modalExtrasQty) {
+        EXTRAS_DATA.forEach((ext) => {
+          const qty = state.modalExtrasQty[ext.id] || 0;
+          extrasSum += ext.price * qty;
+        });
+      }
+      document.getElementById('modalTotalPrice').textContent = formatCurrency((state.selectedProduct.price + extrasSum) * state.modalQty);
+    }
+    function addCurrentProductToCart() {
+      if (!state.selectedProduct) return;
+      const note = document.getElementById('modalNoteInput').value.trim();
+      const extras = [];
+      let extrasSum = 0;
+      if (state.modalExtrasQty) {
+        EXTRAS_DATA.forEach((ext) => {
+          const qty = state.modalExtrasQty[ext.id] || 0;
+          if (qty > 0) {
+            extras.push({ id: ext.id, name: ext.name, price: ext.price, qty });
+            extrasSum += ext.price * qty;
+          }
+        });
+      }
+      extras.sort((a, b) => a.name.localeCompare(b.name));
+      const unitPrice = state.selectedProduct.price + extrasSum;
+      const key = `${state.selectedProduct.id}|${extras.map((e) => `${e.id}:${e.qty}`).join(',')}|${note.toLowerCase()}`;
+      const existing = state.cart.find((c) => c.key === key);
+      if (existing) existing.qty += state.modalQty;
+      else state.cart.push({ key, productId: state.selectedProduct.id, name: state.selectedProduct.name, basePrice: state.selectedProduct.price, extras, note, unitPrice, qty: state.modalQty });
+      const addedName = state.selectedProduct.name;
+      state.cartBarDismissed = false;
+      try { localStorage.removeItem(SUBTOTAL_BAR_DISMISSED_KEY); } catch (_) {}
+      closeProductModal();
+      saveState();
+      updateCartUI();
+      showToast(`${addedName} adicionado ao carrinho!`);
+    }
+    function getCouponDiscount(subtotal) {
+      if (!state.appliedCoupon || !COUPONS[state.appliedCoupon]) return 0;
+      const c = COUPONS[state.appliedCoupon];
+      if (c.type === 'percent') return Math.min(subtotal, (subtotal * c.value) / 100);
+      return Math.min(subtotal, c.value);
+    }
+    function getCartSubtotal() { return state.cart.reduce((a, i) => a + i.unitPrice * i.qty, 0); }
+    function getCartCount() { return state.cart.reduce((a, i) => a + i.qty, 0); }
+    function updateCartUI() { const count = getCartCount(); const subtotal = getCartSubtotal(); const fee = state.deliveryType === 'entrega' ? (state.deliveryFeeCalculated ? state.deliveryFee : 0) : 0; const bar = document.getElementById('floatingCartBar'); const isCartOpen = !document.getElementById('cartDrawer').classList.contains('hidden'); const hCount = document.getElementById('headerCartCount'); if (hCount) hCount.textContent = count; if (count > 0 && !isCartOpen && !state.cartBarDismissed) { document.getElementById('cartCountBadge').textContent = count; document.getElementById('cartSubtotalText').textContent = formatCurrency(subtotal); } bar.classList.toggle('hidden', !(getCartCount() > 0 && !isCartOpen && !state.cartBarDismissed)); const list = document.getElementById('cartItemsList'); const empty = document.getElementById('cartEmptyMsg'); if (!state.cart.length) { list.innerHTML = ''; empty.classList.remove('hidden'); } else { empty.classList.add('hidden'); list.innerHTML = state.cart.map((item, idx) => `<div class="bg-bgCard border border-borderSubtle rounded-2xl p-3.5 space-y-2"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><p class="text-sm font-bold text-white leading-snug">${escapeHtml(item.name)}</p>${item.extras.length ? `<p class="text-[11px] text-brandAmber mt-0.5 leading-snug">+ ${item.extras.map((e) => escapeHtml(e.name)).join(', ')}</p>` : ''}${item.note ? `<p class="text-[11px] text-textSecondary italic mt-0.5">Obs: ${escapeHtml(item.note)}</p>` : ''}</div><span class="bg-brandYellow text-[#0E0E0E] font-extrabold text-xs px-2.5 py-1 rounded-lg shadow-[0_4px_14px_rgba(245,197,24,0.35)] shrink-0 whitespace-nowrap">${formatCurrency(item.unitPrice * item.qty)}</span></div><div class="flex items-center justify-between pt-1"><button type="button" data-remove-idx="${idx}" class="cart-remove-btn text-[11px] text-red-400 hover:text-red-300 font-medium">Remover</button><div class="flex items-center bg-[#0E0E0E] border border-borderSubtle rounded-lg overflow-hidden"><button type="button" data-dec-idx="${idx}" aria-label="Diminuir quantidade" class="cart-dec-btn w-7 h-7 text-white hover:bg-bgCardHover font-bold">−</button><span class="w-7 text-center text-xs font-bold text-white">${item.qty}</span><button type="button" data-inc-idx="${idx}" aria-label="Aumentar quantidade" class="cart-inc-btn w-7 h-7 text-brandYellow hover:bg-bgCardHover font-bold">+</button></div></div></div>`).join(''); list.querySelectorAll('.cart-inc-btn').forEach((b) => b.addEventListener('click', () => { state.cart[b.dataset.incIdx].qty += 1; state.cartBarDismissed = false; try { localStorage.removeItem(SUBTOTAL_BAR_DISMISSED_KEY); } catch (_) {} saveState(); updateCartUI(); })); list.querySelectorAll('.cart-dec-btn').forEach((b) => b.addEventListener('click', () => { const i = Number(b.dataset.decIdx); if (state.cart[i].qty > 1) state.cart[i].qty -= 1; else state.cart.splice(i, 1); saveState(); updateCartUI(); })); list.querySelectorAll('.cart-remove-btn').forEach((b) => b.addEventListener('click', () => { state.cart.splice(Number(b.dataset.removeIdx), 1); saveState(); updateCartUI(); })); } document.querySelectorAll('.delivery-option-btn').forEach((b) => { b.className = `delivery-option-btn rounded-xl p-3 border text-left transition ${b.dataset.delivery === state.deliveryType ? 'bg-brandYellow/15 border-brandYellow text-white' : 'bg-bgCard border-borderSubtle text-textSecondary hover:text-white'}`; }); document.getElementById('pickupAddressBox').classList.toggle('hidden', state.deliveryType !== 'retirada'); document.getElementById('addressFieldsWrapper').classList.toggle('hidden', state.deliveryType !== 'entrega'); const compWrap = document.getElementById('customerComplementWrapper'); if (compWrap) compWrap.classList.toggle('hidden', state.housingType === 'Casa'); document.querySelectorAll('.housing-option-btn').forEach((b) => { b.className = `housing-option-btn rounded-xl px-2.5 py-2 border text-xs font-bold transition ${b.dataset.housing === state.housingType ? 'bg-brandYellow text-[#0E0E0E] border-brandYellow' : 'bg-bgCard border-borderSubtle text-textSecondary hover:text-white'}`; }); document.querySelectorAll('.payment-option-btn').forEach((b) => { b.className = `payment-option-btn rounded-xl px-3 py-2.5 border text-xs font-bold transition ${b.dataset.payment === state.paymentMethod ? 'bg-brandYellow text-[#0E0E0E] border-brandYellow' : 'bg-bgCard border-borderSubtle text-textSecondary hover:text-white'}`; }); const isCard = state.paymentMethod === 'Cartão de Débito' || state.paymentMethod === 'Cartão de Crédito'; const csn = document.getElementById('cardSurchargeNotice'); if (csn) { csn.textContent = CARD_SURCHARGE_NOTE; csn.classList.toggle('hidden', !isCard); } document.getElementById('changeFieldWrapper').classList.toggle('hidden', state.paymentMethod !== 'Dinheiro'); document.getElementById('checkoutSubtotal').textContent = formatCurrency(subtotal); document.getElementById('checkoutDeliveryFee').textContent = state.deliveryType === 'entrega' ? (state.deliveryFeeCalculated ? formatCurrency(state.deliveryFee) : 'A calcular') : 'Grátis'; const discount = getCouponDiscount(subtotal); const finalTotal = Math.max(0, subtotal + fee - discount); document.getElementById('checkoutTotal').textContent = formatCurrency(finalTotal); updateAccordionSummaries(); const cf = document.getElementById('couponFeedback'); const rc = document.getElementById('removeCouponBtn'); if (cf && rc) { if (state.appliedCoupon && COUPONS[state.appliedCoupon]) { cf.textContent = `Cupom ${state.appliedCoupon} aplicado (-${formatCurrency(discount)})`; cf.className = 'text-xs font-semibold text-emerald-400'; cf.classList.remove('hidden'); rc.classList.remove('hidden'); } else { rc.classList.add('hidden'); } } }
+    function setCartAccordion(target) {
+      state.activeCartAccordion = target === 'payment' ? 'payment' : 'delivery';
+      const delBody = document.getElementById('accDeliveryBody');
+      const payBody = document.getElementById('accPaymentBody');
+      const delChev = document.getElementById('accDeliveryChevron');
+      const payChev = document.getElementById('accPaymentChevron');
+      if (delBody) delBody.classList.toggle('hidden', state.activeCartAccordion !== 'delivery');
+      if (payBody) payBody.classList.toggle('hidden', state.activeCartAccordion !== 'payment');
+      if (delChev) delChev.classList.toggle('rotate-180', state.activeCartAccordion === 'delivery');
+      if (payChev) payChev.classList.toggle('rotate-180', state.activeCartAccordion === 'payment');
+    }
+    function updateAccordionSummaries() {
+      const delSum = document.getElementById('accDeliverySummary');
+      const paySum = document.getElementById('accPaymentSummary');
+      if (delSum) {
+        if (state.deliveryType === 'retirada') delSum.textContent = 'Retirada no local • Grátis';
+        else {
+          const cep = document.getElementById('customerCep')?.value.trim() || '';
+          const num = document.getElementById('customerNumber')?.value.trim() || '';
+          delSum.textContent = state.deliveryFeeCalculated ? `Entrega (${cep}${num ? `, nº ${num}` : ''}) • ${formatCurrency(state.deliveryFee)}` : 'Entrega • Informe o CEP';
+        }
+      }
+      if (paySum) {
+        const name = document.getElementById('customerName')?.value.trim() || 'Informe seu nome';
+        paySum.textContent = `${state.paymentMethod} • ${name}${state.appliedCoupon ? ` • ${state.appliedCoupon}` : ''}`;
+      }
+    }
+    function openCartDrawer() {
+      document.getElementById('checkoutError').classList.add('hidden');
+      document.getElementById('floatingCartBar').classList.add('hidden');
+      document.getElementById('cartDrawer').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      updateCartUI();
+    }
+    function closeCartDrawer() {
+      document.getElementById('cartDrawer').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      updateCartUI();
+    }
+    function closeConfirmModal() { document.getElementById('orderConfirmModal').classList.add('hidden'); document.body.classList.remove('overflow-hidden'); updateCartUI(); }
+    function buildFormattedOrderMessage() { const name = document.getElementById('customerName').value.trim(); const cep = document.getElementById('customerCep').value.trim(); const street = document.getElementById('customerStreet').value.trim(); const neighborhood = document.getElementById('customerNeighborhood').value.trim(); const cityUf = document.getElementById('customerCityUf').value.trim(); const number = document.getElementById('customerNumber').value.trim(); const complement = document.getElementById('customerComplement').value.trim(); const ref = document.getElementById('customerRef').value.trim(); const changeFor = document.getElementById('cashChangeInput').value.trim(); const subtotal = getCartSubtotal(); const fee = state.deliveryType === 'entrega' ? (state.deliveryFeeCalculated ? state.deliveryFee : 0) : 0; const discount = getCouponDiscount(subtotal); const finalTotal = Math.max(0, subtotal + fee - discount); const lines = [`🍔 *NOVO PEDIDO — DANI'S BURGER*`, `Destino: ${STORE_PHONE_DISPLAY}`, `--------------------------------`, `*ITENS:*`]; state.cart.forEach((i) => { lines.push(`• ${i.qty}x ${i.name} — ${formatCurrency(i.unitPrice * i.qty)}`); if (i.extras.length) lines.push(`  Extras: ${i.extras.map((e) => `${e.qty}x ${e.name}`).join(', ')}`); if (i.note) lines.push(`  Obs: ${i.note}`); }); lines.push(`--------------------------------`, `*Recebimento:* ${state.deliveryType === 'entrega' ? 'Entrega' : 'Retirada no local'}`, `*Cliente:* ${name}`); if (state.deliveryType === 'retirada') { lines.push(`*Retirar em:* ${STORE_ADDRESS}`); } if (state.deliveryType === 'entrega') { lines.push(`*CEP:* ${cep}`, `*Endereço:* ${street}, nº ${number} (${state.housingType})`); if (state.housingType !== 'Casa' && complement) lines.push(`*Complemento:* ${complement}`); lines.push(`*Bairro:* ${neighborhood}${cityUf ? ` — ${cityUf}` : ''}`); if (ref) lines.push(`*Referência:* ${ref}`); } lines.push(`*Pagamento:* ${state.paymentMethod}`); if (state.paymentMethod === 'Cartão de Débito' || state.paymentMethod === 'Cartão de Crédito') { lines.push(`*Obs. Cartão:* ${CARD_SURCHARGE_NOTE}`); } if (state.paymentMethod === 'Dinheiro') lines.push(`*Troco para:* ${changeFor || 'Não precisa de troco'}`); lines.push(`--------------------------------`, `Subtotal: ${formatCurrency(subtotal)}`, `Taxa de entrega: ${state.deliveryType === 'entrega' ? formatCurrency(fee) : 'Grátis'}`); if (discount > 0 && state.appliedCoupon) lines.push(`Cupom (${state.appliedCoupon}): -${formatCurrency(discount)}`); lines.push(`*TOTAL FINAL: ${formatCurrency(finalTotal)}*`); return lines.join('\n'); }
+    function handleFinishOrder() { const err = document.getElementById('checkoutError'); err.classList.add('hidden'); if (!state.cart.length) { err.textContent = 'Adicione pelo menos um item ao carrinho.'; err.classList.remove('hidden'); return; } const name = document.getElementById('customerName').value.trim(); const cepDigits = document.getElementById('customerCep').value.replace(/\D/g, ''); const street = document.getElementById('customerStreet').value.trim(); const neighborhood = document.getElementById('customerNeighborhood').value.trim(); const number = document.getElementById('customerNumber').value.trim(); if (!name) { setCartAccordion('payment'); document.getElementById('customerName').focus(); err.textContent = 'Por favor, informe seu nome.'; err.classList.remove('hidden'); return; } if (state.deliveryType === 'entrega' && (!state.deliveryFeeCalculated || cepDigits.length !== 8)) { setCartAccordion('delivery'); document.getElementById('customerCep').focus(); err.textContent = 'Informe e calcule o CEP antes de finalizar.'; err.classList.remove('hidden'); return; } if (state.deliveryType === 'entrega' && (!street || !neighborhood || !number)) { setCartAccordion('delivery'); (!street ? document.getElementById('customerStreet') : !neighborhood ? document.getElementById('customerNeighborhood') : document.getElementById('customerNumber')).focus(); err.textContent = 'Preencha rua, bairro e número.'; err.classList.remove('hidden'); return; } saveState(); const formatted = buildFormattedOrderMessage(); state.lastFormattedOrder = formatted; document.getElementById('formattedOrderText').textContent = formatted; closeCartDrawer(); document.getElementById('orderConfirmModal').classList.remove('hidden'); document.body.classList.add('overflow-hidden'); }
+    async function copyTextToClipboard(text) { if (navigator.clipboard && window.isSecureContext) { try { await navigator.clipboard.writeText(text); showToast('Resumo do pedido copiado!'); return; } catch (_) {} } const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.focus(); ta.select(); try { document.execCommand('copy'); showToast('Resumo do pedido copiado!'); } catch (_) { showToast('Não foi possível copiar automaticamente.'); } document.body.removeChild(ta); }
+    const THEME_STORAGE_KEY = 'danis_burger_theme';
+    function applyTheme(theme) {
+      const isLight = theme === 'light';
+      document.documentElement.classList.toggle('theme-light', isLight);
+      const sun = document.getElementById('themeIconSun');
+      const moon = document.getElementById('themeIconMoon');
+      if (sun) sun.classList.toggle('hidden', isLight);
+      if (moon) moon.classList.toggle('hidden', !isLight);
+    }
+    (function initTheme() {
+      try {
+        const saved = localStorage.getItem(THEME_STORAGE_KEY);
+        applyTheme(saved === 'light' ? 'light' : 'dark');
+      } catch (_) {
+        applyTheme('dark');
+      }
+    })();
+    document.addEventListener('DOMContentLoaded', () => {
+      const themeBtn = document.getElementById('themeToggleBtn');
+      if (themeBtn) {
+        applyTheme(document.documentElement.classList.contains('theme-light') ? 'light' : 'dark');
+        themeBtn.addEventListener('click', () => {
+          const next = document.documentElement.classList.contains('theme-light') ? 'dark' : 'light';
+          applyTheme(next);
+          try { localStorage.setItem(THEME_STORAGE_KEY, next); } catch (_) {}
+        });
+      } loadState(); updateStoreStatusBadge(); renderCategoryTabs(); renderMenu(); updateCartUI(); const si = document.getElementById('searchInput'); const cs = document.getElementById('clearSearchBtn'); si.addEventListener('input', () => { state.searchQuery = si.value; cs.classList.toggle('hidden', !si.value); renderMenu(); }); cs.addEventListener('click', () => { si.value = ''; state.searchQuery = ''; cs.classList.add('hidden'); renderMenu(); si.focus(); }); document.getElementById('closeProductModalBtn').addEventListener('click', closeProductModal); document.getElementById('productModal').addEventListener('click', (e) => { if (e.target.id === 'productModal') closeProductModal(); }); document.getElementById('modalQtyMinus').addEventListener('click', () => { if (state.modalQty > 1) { state.modalQty -= 1; document.getElementById('modalQtyValue').textContent = state.modalQty; updateModalTotal(); } }); document.getElementById('modalQtyPlus').addEventListener('click', () => { state.modalQty += 1; document.getElementById('modalQtyValue').textContent = state.modalQty; updateModalTotal(); }); document.getElementById('modalAddToCartBtn').addEventListener('click', addCurrentProductToCart); document.getElementById('openCartBtn').addEventListener('click', openCartDrawer); document.getElementById('headerCartBtn').addEventListener('click', openCartDrawer); document.getElementById('dismissCartBarBtn').addEventListener('click', () => { state.cartBarDismissed = true; try { localStorage.setItem(SUBTOTAL_BAR_DISMISSED_KEY, '1'); } catch (_) {} document.getElementById('floatingCartBar').classList.add('hidden'); }); document.getElementById('closeCartBtn').addEventListener('click', closeCartDrawer); document.getElementById('cartDrawer').addEventListener('click', (e) => { if (e.target.id === 'cartDrawer') closeCartDrawer(); }); document.getElementById('clearCartBtn').addEventListener('click', () => { state.cart = []; saveState(); updateCartUI(); }); document.querySelectorAll('.delivery-option-btn').forEach((b) => b.addEventListener('click', () => { state.deliveryType = b.dataset.delivery; document.getElementById('checkoutError').classList.add('hidden'); saveState(); updateCartUI(); })); document.querySelectorAll('.housing-option-btn').forEach((b) => b.addEventListener('click', () => { state.housingType = b.dataset.housing; saveState(); updateCartUI(); })); const cepInput = document.getElementById('customerCep'); cepInput.addEventListener('input', () => { const f = formatCep(cepInput.value); cepInput.value = f; const d = f.replace(/\D/g, ''); if (d.length === 8) lookupCep(false); else { state.deliveryFeeCalculated = false; state.deliveryZoneLabel = 'Informe o CEP abaixo'; setCepStatus('Digite os 8 números', 'text-textSecondary'); updateCartUI(); } saveState(); }); cepInput.addEventListener('blur', () => { if (cepInput.value.replace(/\D/g, '').length === 8) lookupCep(false); }); document.getElementById('lookupCepBtn').addEventListener('click', () => lookupCep(true)); ['customerName', 'customerStreet', 'customerNeighborhood', 'customerNumber', 'customerComplement', 'customerRef', 'cashChangeInput'].forEach((id) => { const el = document.getElementById(id); if (el) el.addEventListener('input', saveState); }); document.querySelectorAll('.payment-option-btn').forEach((b) => b.addEventListener('click', () => { state.paymentMethod = b.dataset.payment; saveState(); updateCartUI(); })); document.getElementById('applyCouponBtn').addEventListener('click', () => {
+        const inp = document.getElementById('couponInput');
+        updateAccordionSummaries(); const cf = document.getElementById('couponFeedback');
+        const code = (inp.value || '').trim().toUpperCase();
+        const coupon = COUPONS[code];
+        if (!coupon) {
+          state.appliedCoupon = null;
+          cf.textContent = 'Cupom inválido ou expirado.';
+          cf.className = 'text-xs font-semibold text-red-400';
+          cf.classList.remove('hidden');
+          updateCartUI();
+          return;
+        }
+        if (coupon.active === false) {
+          state.appliedCoupon = null;
+          cf.textContent = 'Cupom inativo no momento.';
+          cf.className = 'text-xs font-semibold text-red-400';
+          cf.classList.remove('hidden');
+          updateCartUI();
+          return;
+        }
+        if (coupon.firstOrderOnly && localStorage.getItem(FIRST_ORDER_KEY) === '1') {
+          state.appliedCoupon = null;
+          cf.textContent = 'Cupom válido apenas na 1ª compra.';
+          cf.className = 'text-xs font-semibold text-red-400';
+          cf.classList.remove('hidden');
+          updateCartUI();
+          return;
+        }
+        state.appliedCoupon = code;
+        updateCartUI();
+      });
+      document.getElementById('removeCouponBtn').addEventListener('click', () => {
+        state.appliedCoupon = null;
+        document.getElementById('couponInput').value = '';
+        document.getElementById('couponFeedback').classList.add('hidden');
+        updateCartUI();
+      });
+      document.getElementById('accDeliveryBtn').addEventListener('click', () => setCartAccordion('delivery'));
+      document.getElementById('accPaymentBtn').addEventListener('click', () => setCartAccordion('payment'));
+      document.getElementById('finishOrderBtn').addEventListener('click', handleFinishOrder); document.getElementById('closeConfirmModalBtn').addEventListener('click', closeConfirmModal); document.getElementById('orderConfirmModal').addEventListener('click', (e) => { if (e.target.id === 'orderConfirmModal') closeConfirmModal(); }); document.getElementById('copyOrderBtn').addEventListener('click', () => { if (state.lastFormattedOrder) copyTextToClipboard(state.lastFormattedOrder); }); document.getElementById('simulateSendBtn').addEventListener('click', () => { if (!state.lastFormattedOrder) return; const url = `https://wa.me/5521972892287?text=${encodeURIComponent(state.lastFormattedOrder)}`; window.open(url, '_blank', 'noopener,noreferrer'); }); document.getElementById('staffPinBtn').addEventListener('click', () => {
+        document.getElementById('staffPinError').classList.add('hidden');
+        document.getElementById('staffPinInput').value = '';
+        document.getElementById('staffItemsPanel').classList.add('hidden');
+        document.getElementById('staffPinAuthBox').classList.remove('hidden');
+        document.getElementById('staffPinModal').classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+      });
+      document.getElementById('closeStaffPinModalBtn').addEventListener('click', () => {
+        document.getElementById('staffPinModal').classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      });
+      document.getElementById('staffPinSubmitBtn').addEventListener('click', async () => {
+        const errEl = document.getElementById('staffPinError');
+        const pin = document.getElementById('staffPinInput').value.trim();
+        errEl.classList.add('hidden');
+        
+        try {
+          let isValid = (pin === STAFF_DEMO_CONFIG.pin);
+          if (!isValid && SHEETS_PIN_ENDPOINT) {
+            try {
+              const res = await fetch(SHEETS_PIN_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'auth', pin })
+              });
+              const data = await res.json();
+              if (res.ok && data.ok) {
+                isValid = true;
+                if (Array.isArray(data.coupons)) {
+                  data.coupons.forEach((c) => {
+                    if (c && c.code && COUPONS[c.code]) COUPONS[c.code].active = Boolean(c.active);
+                  });
+                }
+              }
+            } catch (_) {}
+          }
+          if (!isValid) {
+            errEl.textContent = 'PIN inválido.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          document.getElementById('staffPinAuthBox').classList.add('hidden');
+          const panel = document.getElementById('staffItemsPanel');
+          panel.classList.remove('hidden');
+          const prodHtml = MENU_ITEMS.map((item) => {
+            const isOff = state.unavailableIds.includes(item.id);
+            const isHamburguer = item.category === 'hamburgueres';
+            return `<div class="flex items-center justify-between gap-2 bg-bgCard border border-borderSubtle rounded-xl px-3 py-2"><div class="min-w-0"><span class="block text-xs font-semibold text-white truncate">${escapeHtml(item.name)}</span>${isHamburguer ? '<span class="block text-[10px] text-brandAmber">Hambúrgueres</span>' : ''}</div><button type="button" data-toggle-id="${escapeHtml(item.id)}" class="staff-toggle-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold ${isOff ? 'bg-red-500/20 text-red-300 border border-red-500/40' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'}">${isOff ? 'Indisponível' : 'Disponível'}</button></div>`;
+          }).join('');
+          const coupHtml = Object.entries(COUPONS).map(([code, c]) => {
+            const isActive = c.active !== false;
+            return `<div class="flex items-center justify-between gap-2 bg-bgCard border border-borderSubtle rounded-xl px-3 py-2"><div class="min-w-0"><span class="block text-xs font-bold text-white truncate">${escapeHtml(code)}</span><span class="block text-[10px] text-textSecondary truncate">${escapeHtml(c.label)}</span></div><button type="button" data-toggle-coupon="${escapeHtml(code)}" class="staff-coupon-toggle-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold ${isActive ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-red-500/20 text-red-300 border border-red-500/40'}">${isActive ? 'Ativo' : 'Inativo'}</button></div>`;
+          }).join('');
+          panel.innerHTML = `<div class="grid grid-cols-2 gap-2 mb-2"><button type="button" id="staffTabProdBtn" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-brandYellow text-[#0E0E0E]">Produtos</button><button type="button" id="staffTabCoupBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-bgCard text-textSecondary border border-borderSubtle">Cupons</button></div><div id="staffProductsTab" class="space-y-2">${prodHtml}</div><div id="staffCouponsTab" class="hidden space-y-2">${coupHtml}</div>`;
+          document.getElementById('staffTabProdBtn').addEventListener('click', () => {
+            document.getElementById('staffProductsTab').classList.remove('hidden');
+            document.getElementById('staffCouponsTab').classList.add('hidden');
+            document.getElementById('staffTabProdBtn').className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-brandYellow text-[#0E0E0E]';
+            document.getElementById('staffTabCoupBtn').className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-bgCard text-textSecondary border border-borderSubtle';
+          });
+          document.getElementById('staffTabCoupBtn').addEventListener('click', () => {
+            document.getElementById('staffProductsTab').classList.add('hidden');
+            document.getElementById('staffCouponsTab').classList.remove('hidden');
+            document.getElementById('staffTabCoupBtn').className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-brandYellow text-[#0E0E0E]';
+            document.getElementById('staffTabProdBtn').className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-bgCard text-textSecondary border border-borderSubtle';
+          });
+          panel.querySelectorAll('.staff-coupon-toggle-btn').forEach((btn) => btn.addEventListener('click', async () => {
+            const code = btn.dataset.toggleCoupon;
+            const currentlyActive = COUPONS[code].active !== false;
+            COUPONS[code].active = !currentlyActive;
+            btn.textContent = !currentlyActive ? 'Ativo' : 'Inativo';
+            btn.className = `staff-coupon-toggle-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold ${!currentlyActive ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-red-500/20 text-red-300 border border-red-500/40'}`;
+            if (currentlyActive && state.appliedCoupon === code) { state.appliedCoupon = null; updateCartUI(); }
+            try {
+              if (SHEETS_PIN_ENDPOINT && SHEETS_PIN_ENDPOINT.startsWith('https://') && window.location.protocol !== 'file:') {
+                await fetch(SHEETS_PIN_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'toggleCoupon', pin, code, active: !currentlyActive }) });
+              }
+            } catch (_) {}
+          }));
+        } catch (_) {
+          errEl.textContent = 'Erro ao validar PIN no servidor.';
+          errEl.classList.remove('hidden');
+        }
+      });
+      document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!document.getElementById('staffPinModal').classList.contains('hidden')) { document.getElementById('staffPinModal').classList.add('hidden'); document.body.classList.remove('overflow-hidden'); } else if (!document.getElementById('orderConfirmModal').classList.contains('hidden')) closeConfirmModal(); else if (!document.getElementById('cartDrawer').classList.contains('hidden')) closeCartDrawer(); else if (!document.getElementById('productModal').classList.contains('hidden')) closeProductModal(); }); 
+
+    (function setupPWA() {
+      try {
+        if (window.location.protocol === 'file:') {
+          // Pular manifesto Blob via file:// para evitar aviso de start_url inválida
+        } else {
+          const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0E0E0E"/><circle cx="256" cy="256" r="200" fill="#1A1A1A" stroke="#F5C518" stroke-width="18"/><path d="M136 232C136 168 190 124 256 124C322 124 376 168 376 232H136Z" fill="#F5C518"/><rect x="124" y="250" width="264" height="30" rx="15" fill="#F59E0B"/><path d="M130 298H382L352 328L310 304L256 334L202 304L160 328L130 298Z" fill="#EF4444"/><path d="M136 342H376V360C376 380 360 396 340 396H172C152 396 136 380 136 360V342Z" fill="#F5C518"/></svg>`;
+          const iconUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(iconSvg)}`;
+          const manifest = {
+            name: "Dani's Burger — Cardápio Digital",
+            short_name: "Dani's Burger",
+            start_url: "./",
+            display: "standalone",
+            background_color: "#0E0E0E",
+            theme_color: "#0E0E0E",
+            icons: [{ src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }]
+          };
+          const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          const link = document.createElement('link');
+          link.rel = 'manifest';
+          link.href = URL.createObjectURL(manifestBlob);
+          document.head.appendChild(link);
+        }
+      } catch (_) {}
+
+      if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
+        try {
+          const swCode = `self.addEventListener('install', () => self.skipWaiting()); self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim())); self.addEventListener('fetch', () => {});`;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        } catch (_) {}
+      }
+
+      let deferredPrompt = null;
+      const installBtn = document.getElementById('installAppBtn');
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (installBtn) installBtn.classList.remove('hidden');
+      });
+      if (installBtn) {
+        installBtn.addEventListener('click', async () => {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          installBtn.classList.add('hidden');
+        });
+      }
+    })();
+    });
+  </script>
+</body>
+</html>
